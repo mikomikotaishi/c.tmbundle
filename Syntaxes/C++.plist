@@ -74,6 +74,39 @@
 			<string>(::)\s*(template)\b</string>
 		</dict>
 		<dict>
+			<key>begin</key>
+			<string>(\[\[=)(?!\])\s*((?:[A-Za-z_]\w*\s*::\s*)*+[A-Za-z_]\w*)?</string>
+			<key>beginCaptures</key>
+			<dict>
+				<key>1</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.annotation.begin.c++</string>
+				</dict>
+			</dict>
+			<key>comment</key>
+			<string>C++ annotations -- [[=Inject]], [[=X&lt;1, 2, 3&gt;]], [[=Y("abc")]], [[=Y{1, 2, 3}]]</string>
+			<key>end</key>
+			<string>\]\]</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.annotation.end.c++</string>
+				</dict>
+			</dict>
+			<key>name</key>
+			<string>constant.other.annotation.c++</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>$base</string>
+				</dict>
+			</array>
+		</dict>
+		<dict>
 			<key>include</key>
 			<string>source.c</string>
 		</dict>
@@ -91,7 +124,7 @@
 		</dict>
 		<dict>
 			<key>match</key>
-			<string>\b(atomic_cancel|atomic_commit|atomic_noexcept|catch|contract_assert|operator|pre|post|synchronized|transaction_safe|transaction_safe_dynamic|try|throw|using)\b</string>
+			<string>\b(catch|contract_assert|operator|pre|post|try|throw|using)\b</string>
 			<key>name</key>
 			<string>keyword.control.c++</string>
 		</dict>
@@ -147,7 +180,7 @@
 		</dict>
 		<dict>
 			<key>match</key>
-			<string>\b(alignas|alignof|consteval|constinit|decltype|final|mutable|noexcept|override|reflexpr|requires|typename)\b</string>
+			<string>\b(alignas|alignof|consteval|constinit|decltype|final|mutable|noexcept|override|requires|typename)\b</string>
 			<key>name</key>
 			<string>storage.modifier.c++</string>
 		</dict>
